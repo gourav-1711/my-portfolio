@@ -67,6 +67,10 @@ export function Header() {
 
     element.scrollIntoView({ behavior: "smooth", block: "start" });
     setIsMenuOpen(false);
+
+    setTimeout(() => {
+      Aos.refresh();
+    }, 600);
   };
 
   return (
@@ -142,7 +146,7 @@ export function Header() {
             </button>
           ))}
           <Button asChild size="lg" className="editorial-button mt-6">
-            <a href="#contact" onClick={() => setIsMenuOpen(false)}>
+            <a href="#contact" onClick={() => handleNavClick("#contact")}>
               Hire Me
             </a>
           </Button>

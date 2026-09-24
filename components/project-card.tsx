@@ -27,7 +27,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <>
       <article className="group flex h-full flex-col">
-        <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
+        <div className="relative aspect-video overflow-hidden border border-border bg-card">
           <img
             src={project.img}
             alt={project.title}

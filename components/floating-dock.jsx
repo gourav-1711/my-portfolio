@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Aos from "aos";
 import {
   Github,
   Linkedin,
@@ -80,6 +81,10 @@ export function FloatingDock() {
         top: offsetPosition,
         behavior: "smooth",
       });
+
+      setTimeout(() => {
+        Aos.refresh();
+      }, 600);
 
       // Close the dock after clicking on mobile
       if (window.innerWidth < 768) {
