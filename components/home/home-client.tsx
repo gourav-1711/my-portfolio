@@ -355,17 +355,7 @@ export default function HomeClient({
                     {contactEmail}
                   </a>
                 </div>
-                <div>
-                  <p className="editorial-label mb-3 text-muted-foreground">
-                    Direct Line
-                  </p>
-                  <a
-                    href="tel:+918387840848"
-                    className="text-lg text-foreground hover:underline"
-                  >
-                    +91 8387840848
-                  </a>
-                </div>
+                
                 <div>
                   <p className="editorial-label mb-3 text-muted-foreground">
                     Studio Location
