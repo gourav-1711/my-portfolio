@@ -29,7 +29,7 @@ const heroSchema = Yup.object({
       return false;
     }),
   resumeUrl: Yup.string().url("Must be a valid URL").nullable(),
-  socialLinks: Yup.object({
+  socials: Yup.object({
     github: Yup.string().url("Must be a valid URL"),
     linkedin: Yup.string().url("Must be a valid URL"),
     instagram: Yup.string().url("Must be a valid URL"),
@@ -43,7 +43,7 @@ interface HeroData {
   typewriterWords: string[];
   bannerUrl: string | File | null;
   resumeUrl: string | null;
-  socialLinks: {
+  socials: {
     github: string;
     linkedin: string;
     instagram: string;
@@ -115,17 +115,31 @@ export default function HeroEditor() {
     );
   }
 
-  const initialValues: HeroData = heroData || {
-    title: "",
-    description: "",
-    typewriterWords: ["Developer", "Designer", "Creator"],
-    bannerUrl: "",
-    resumeUrl: "",
-    socialLinks: {
-      github: "",
-      linkedin: "",
-      instagram: "",
-      email: "",
+  const serverHero = heroData as any;
+  const initialValues: HeroData = {
+    title: serverHero?.title || "",
+    description: serverHero?.description || "",
+    typewriterWords:
+      serverHero?.typewriterWords?.length > 0
+        ? serverHero.typewriterWords
+        : ["Developer", "Designer", "Creator"],
+    bannerUrl: serverHero?.bannerUrl || "",
+    resumeUrl: serverHero?.resumeUrl || "",
+    socials: {
+      github:
+        serverHero?.socials?.github || serverHero?.socialLinks?.github || "",
+      linkedin:
+        serverHero?.socials?.linkedin ||
+        serverHero?.socialLinks?.linkedin ||
+        "",
+      instagram:
+        serverHero?.socials?.instagram ||
+        serverHero?.socialLinks?.instagram ||
+        "",
+      email:
+        serverHero?.socials?.email ||
+        serverHero?.socialLinks?.email ||
+        "",
     },
   };
 
@@ -304,48 +318,48 @@ export default function HeroEditor() {
                   <div className="space-y-3">
                     <div>
                       <Field
-                        name="socialLinks.github"
+                        name="socials.github"
                         className="modal-input"
                         placeholder="GitHub URL"
                       />
                       <ErrorMessage
-                        name="socialLinks.github"
+                        name="socials.github"
                         component="div"
                         className="mt-1 text-xs text-destructive"
                       />
                     </div>
                     <div>
                       <Field
-                        name="socialLinks.linkedin"
+                        name="socials.linkedin"
                         className="modal-input"
                         placeholder="LinkedIn URL"
                       />
                       <ErrorMessage
-                        name="socialLinks.linkedin"
+                        name="socials.linkedin"
                         component="div"
                         className="mt-1 text-xs text-destructive"
                       />
                     </div>
                     <div>
                       <Field
-                        name="socialLinks.instagram"
+                        name="socials.instagram"
                         className="modal-input"
                         placeholder="Instagram URL"
                       />
                       <ErrorMessage
-                        name="socialLinks.instagram"
+                        name="socials.instagram"
                         component="div"
                         className="mt-1 text-xs text-destructive"
                       />
                     </div>
                     <div>
                       <Field
-                        name="socialLinks.email"
+                        name="socials.email"
                         className="modal-input"
                         placeholder="Email Address"
                       />
                       <ErrorMessage
-                        name="socialLinks.email"
+                        name="socials.email"
                         component="div"
                         className="mt-1 text-xs text-destructive"
                       />

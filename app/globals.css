@@ -3,6 +3,50 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Amiamie — display face for the public site (from the awwwards reference). */
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-Black.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Amiamie";
+  src: url("/fonts/amiamie/Amiamie-BlackItalic.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --background: #000000;
   --foreground: #ffffff;
@@ -77,6 +121,7 @@
 @theme inline {
   --font-sans: var(--font-hanken);
   --font-serif: var(--font-playfair);
+  --font-display: var(--font-syne);
   --font-mono:
     ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -119,10 +164,43 @@
 
   --animate-scroll: scroll var(--animation-duration, 40s)
     var(--animation-direction, forwards) linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 38s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 
   @keyframes scroll {
     to {
       transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.85);
     }
   }
 }
@@ -238,5 +316,232 @@ button {
 @media (max-width: 640px) {
   .editorial-container {
     width: min(100% - 32px, 1440px);
+  }
+}
+
+/* ============================================================
+   Portfolio site theme (warm editorial + cinematic dark sections)
+   Scoped to .site so the dashboard keeps its dark tokens.
+   ============================================================ */
+
+.site {
+  --background: #0b0b0a;
+  --foreground: #f3f0e8;
+  --card: #141412;
+  --card-foreground: #f3f0e8;
+  --popover: #141412;
+  --popover-foreground: #f3f0e8;
+  --primary: #ece9e2;
+  --primary-foreground: #0d0d0c;
+  --secondary: #1b1b18;
+  --secondary-foreground: #f3f0e8;
+  --muted: #1b1b18;
+  --muted-foreground: #a7a296;
+  --accent: #22221e;
+  --accent-foreground: #f3f0e8;
+  --border: rgba(243, 240, 232, 0.14);
+  --input: rgba(243, 240, 232, 0.14);
+  --ring: #f3f0e8;
+  --bone: #f3f0e8;
+  --ink: #0b0b0a;
+  --gold: #c9a15a;
+  --gold-soft: #d8b878;
+  --sage: #8b8b73;
+  --lava: #171614;
+  --font-display: "Amiamie", var(--font-syne);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
+
+.site-dark {
+  --background: #0b0b0a;
+  --foreground: #f3f0e8;
+  --card: #141412;
+  --card-foreground: #f3f0e8;
+  --popover: #141412;
+  --popover-foreground: #f3f0e8;
+  --primary: #e8e4da;
+  --primary-foreground: #0b0b0a;
+  --secondary: #1b1b18;
+  --secondary-foreground: #f3f0e8;
+  --muted: #1b1b18;
+  --muted-foreground: #a7a296;
+  --accent: #22221e;
+  --accent-foreground: #f3f0e8;
+  --border: rgba(243, 240, 232, 0.14);
+  --input: rgba(243, 240, 232, 0.14);
+  --ring: #f3f0e8;
+  --bone: #0b0b0a;
+  --ink: #f3f0e8;
+  --gold: #c9a15a;
+  background-color: var(--background);
+  color: var(--foreground);
+  color-scheme: dark;
+}
+
+.site-container {
+  width: min(100% - 40px, 1440px);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: min(100% - 28px, 1440px);
+  }
+}
+
+.site .font-display {
+  font-family: var(--font-display);
+}
+
+.site-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+}
+
+.site ::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.site-rule {
+  height: 1px;
+  width: 100%;
+  background: rgba(243, 240, 232, 0.16);
+}
+
+.site-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.site-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.site-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: inherit;
+  padding: 1.05rem 0 1.1rem;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.site-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+
+.site-input:focus {
+  border-color: var(--gold);
+}
+
+.site-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee);
+}
+
+.marquee-track-reverse {
+  animation: var(--animate-marquee-reverse);
+}
+
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.type-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--foreground);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-cycle {
+  animation: word-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
+  }
+  .word-cycle {
+    animation: none;
+  }
+  .site-preloader {
+    display: none;
+  }
+  .clip-reveal {
+    clip-path: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

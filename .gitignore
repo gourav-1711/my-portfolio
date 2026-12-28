@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference clones
+/.tmp-ref/
+/.shots/
+
+# generated PWA files
+/public/service-worker.js
+/public/workbox-*.js
